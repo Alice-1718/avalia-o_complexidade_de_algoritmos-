@@ -91,7 +91,7 @@ c2 = 12n
 - gráfico das tres curvas
   ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Versão 0"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1408
       line "c₁·g(n)" [8, 32, 72, 128, 200, 288, 392, 512]
@@ -195,7 +195,7 @@ f(n) = 7n + 11n + 4.
 
   ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Versão 1"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1408
       line "c₁·g(n)" [7,28,63,112,175,252,343,448]
@@ -315,7 +315,7 @@ O(n2).<br>
 
   ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Versão 2"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1472
       line "c₁·g(n)" [7,28,63,112,175,252,343,448]
@@ -426,7 +426,7 @@ F(n):6n2+13n+2<br>
 - gráfico das tres curvas
   ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Vesão 3"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1344
       line "c₁·g(n)" [6,24,54,96,150,216,294,384]
@@ -544,7 +544,7 @@ F(n) = 6n2 + 15n + 3 <br>
 
 ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Versão 4"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1536
       line "c₁·g(n)" [6,24,54,96,150,216,294,384]
@@ -650,7 +650,7 @@ F(n) = 7n2 + 17n + 3
 
   ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Versão 5"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1728
       line "c₁·g(n)" [7,28,63,112,175,252,343,448]
@@ -768,7 +768,7 @@ F(n):7n2+15n+2
   - gráfico
 ```mermaid
   xychart-beta
-      title "Gráfico"
+      title "Gráfico Versão 6"
       x-axis [1,2,3,4,5,6,7,8]
       y-axis "resultados" 0 --> 1536
       line "c₁·g(n)" [24,60,110,174,252,344,450,570]
@@ -835,6 +835,16 @@ F(n):7n2+15n+2
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
-# tabela de evolução com todos os n utilizados e os resultados de todas as refatorações
+# Conclusão
 
-em andamento...
+- análise das refatorações
+
+```mermaid
+  xychart-beta
+      title "Gráfico de tempo de execução"
+      x-axis [v0,v1,v2,v3,v4,v5,v6]
+      y-axis "resultados" 0 --> 1536
+      line "Tempo de Execução" [0.000006,0.000005,0.000004,0.000003,0.000003,0.000003,0.000004]
+```
+
+Podemos observar através do gráfico que o tempo de execução foi diminuído gradualmente sem quedas bruscas de uma versão para outra, o resultado apresentado confirma que as alterações nas constantes do código melhoraram a performance do mesmo. mesmo após um leve aumento na última refatoração o tempo de execução foi ao final diminuído em aproximadamente 30%. Mesmo com as limitações impostaspela linguagem pudemos alcançar resultados expressivos<br>
