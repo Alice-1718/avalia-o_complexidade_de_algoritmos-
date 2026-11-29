@@ -22,10 +22,6 @@ prática, medindo o tempo de execução, que a melhora aparece no computador
 | -------------------- | ------------------------------------- | ------------ |
 | qualquer vetor (a seleção sempre varre tudo); use aleatório e decrescente | 1.000 a 20.000 | Θ(n²) |
 
-Pistas para começar
-• Para que serve o teste j > i? Dá para fazer o laço já começar no lugar certo?
-• Quantas vezes v[menor] é lido sem ter mudado?
-
 
 # Versão 0
 
@@ -131,9 +127,88 @@ c2 = 12n
   }
   ```
   - constantes
+
+| Código | Instrução/Expressão | Frequência |
+| :--- | :--- | :--- |
+| c1 | v[] | 1 |
+| c2 | int n | 1 |
+| c3 | = 0 | 1 |
+| c4 | < n | n + 1 |
+| c5 | - 1 | n |
+| c6 | i++ | n |
+| c7 | = i | n |
+| c8 | = 0 | n |
+| c9 | < n | n² + n |
+| c10 | j++ | n² |
+| c11 | > | n² |
+| c12 | && | n² |
+| c13 | v[j] | n² |
+| c14 | < v[menor] | n² |
+| c15 | = j | n² |
+| c16 | = v[j] | n |
+| c17 | v[j] | n |
+| c18 | = v[menor] | n |
+| c19 | v[menor] | n |
+| c20 | = aux | n |
+
+f(n) = 7n + 11n + 4.
+
   - tabela
+
+| n  | c₁·g(n) = 7n²|   f(n) = 7n² +11n + 4  |c₂·g(n) = 22n²|
+| -- | ------ | ------- | ----  |
+| 1  | 7      | 22      | 22    |
+| 2  | 28     | 54      | 88    |
+| 3  | 63     | 100     | 198   |
+| 4  | 112    | 160     | 352   |
+| 5  | 175    | 234     | 550   |
+| 6  | 252    | 322     | 792   |
+| 7  | 343    | 424     | 1078  |
+| 8  | 448    | 540     | 1408  |
+
   - gráfico
+  
+  O termo dominante é 7n , então f(n) cresce como n . Para n ≥ 12, vale f(n) ≤ 8n , logo f(n) = O(n ).
+
+  ```mermaid
+  xychart-beta
+      title "Gráfico"
+      x-axis [1,2,3,4,5,6,7,8]
+      y-axis "resultados" 0 --> 1408
+      line "c₁·g(n)" [7,28,63,112,175,252,343,448]
+      line "f(n)" [22,54,100,160,234,322,424,540]
+      line "c₂·g(n)" [22, 88, 198, 352, 550, 792, 1078, 1408]
+  ```
+
+
   - algorítimo recursivo
+
+  ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante do vetor
+  (i + 1).<br>
+
+  ```c
+  int indiceMenor(int v[], int i, int n) {
+  int menor = i;
+  for (int j = i + 1; j < n; j++)
+  if (v[j] < v[menor])
+  menor = j;
+  return menor;
+  }
+  void selecaoRec(int v[], int i, int n) {
+  if (i >= n - 1) // caso base
+  return;
+  int menor = indiceMenor(v, i, n);
+  int aux = v[i];
+  v[i] = v[menor];
+  v[menor] = aux;
+  selecaoRec(v, i + 1, n); // chamada recursiva
+  }
+  // uso: selecaoRec(v, 0, n);
+  ```
+  Relação de recorrência: T(n) = T(n − 1) + n, com T(1) = 1.<br>
+
+  Desenrolando: T(n) = n + (n−1) + ... + 1 = n(n+1)/2, ou seja, T(n) = Θ(n ), a mesma ordem da
+  versão iterativa.<br>
 
   Tempo de execução: 0.000005 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
