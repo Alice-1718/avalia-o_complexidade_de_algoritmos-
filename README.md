@@ -130,14 +130,14 @@ c2 = 12n
   }
   }
   ```
-  -constantes
-  -tabela
-  -gráfico
-  -algorítimo recursivo
+  - constantes
+  - tabela
+  - gráfico
+  - algorítimo recursivo
 
-  Tempo de execução: 0.000005 segundos
-  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
-  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
+  Tempo de execução: 0.000005 segundos <br>
+  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
+  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
   
 # Versão 2
 
@@ -158,9 +158,9 @@ c2 = 12n
   }
   ```
 
-  Tempo de execução: 0.000004 segundos
-  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
-  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
+  Tempo de execução: 0.000004 segundos <br>
+  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
+  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 3
 
@@ -182,9 +182,9 @@ c2 = 12n
   }
   ```
 
-  Tempo de execução: 0.000003 segundos
-  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
-  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
+  Tempo de execução: 0.000003 segundos <br>
+  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
+  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 4
 
@@ -209,9 +209,9 @@ c2 = 12n
   }
   ```
 
-  Tempo de execução: 0.000003 segundos
-  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
-  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
+  Tempo de execução: 0.000003 segundos <br>
+  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
+  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 5
 
@@ -238,9 +238,9 @@ c2 = 12n
   }
   ```
 
-  Tempo de execução: 0.000003 segundos
-  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
-  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
+  Tempo de execução: 0.000003 segundos <br>
+  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
+  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 6
 
@@ -269,10 +269,10 @@ c2 = 12n
   }
   ```
 
-  Tempo de execução: 0.000004 segundos
-  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
-  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
+  Tempo de execução: 0.000004 segundos <br>
+  entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
+  saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # tabela de evolução com todos os n utilizados e os resultados de todas as refatorações
 
-
+em andamento...
