@@ -25,9 +25,10 @@ prática, medindo o tempo de execução, que a melhora aparece no computador
 
 # Versão 0
 
-  - descrição: é o código original fornecido
+  - descrição
+  é o código original fornecido<br>
 
-  - código:
+  - código
   ```c
     void selecao(int v[], int n) {
       for (int i = 0; i < n; i++) {
@@ -43,7 +44,7 @@ prática, medindo o tempo de execução, que a melhora aparece no computador
       }
     }
   ```
-- constantes (primitivas):
+- constantes (primitivas)
 
 | primitivas | classif.|
 | ---------- | ------- |
@@ -73,7 +74,7 @@ f(n) = 8n² + 12n + 2
 c1 = 8n²
 c2 = 12n
 
-- tabela:
+- tabela
 
 | n  | c₁·g(n)|   f(n)  |c₂·g(n)|
 | -- | ------ | ------- | ----  |
@@ -87,7 +88,7 @@ c2 = 12n
 | 8  | 512    | 610     | 1408  |
 
 
-- gráfico das tres curvas:
+- gráfico das tres curvas
   ```mermaid
   xychart-beta
       title "Gráfico"
@@ -98,8 +99,28 @@ c2 = 12n
       line "c₂·g(n)" [22, 88, 198, 352, 550, 792, 1078, 1408]
   ```
 
-- Algoritmo recursivo 
-  (Fibonacci): a análise é a recorrência T(n), calculada na tabela, como na última aula
+  - Algoritmo (Fibonacci): a análise é a recorrência T(n), calculada na tabela, como na última aula
+  ```c
+  int fibonacci(int n) {
+    if (n <= 1)           // c1
+        return n;         // c2
+    return fibonacci(n - 1) + fibonacci(n - 2);  // c3 + c4
+  } 
+  ```
+  T(n)=T(n−1)+T(n−2)+c<br>
+
+  com condições de base:<br>
+  T(0)=T(1)=1<br>
+  T(0)=T(1)=1<br>
+
+  A solução dessa recorrência é exponencial:<br>
+  T(n)=Θ(φn),φ=1+52≈1,618<br>
+  T(n)=Θ(φn),φ=21+5<br>
+  ​​≈1,618<br>
+
+  De forma mais precisa:<br>
+  T(n)=2⋅Fn+1−1<br>
+  T(n)=2⋅Fn+1​−1<br>
 
 
   Tempo de execução: 0.000006 segundos
@@ -108,6 +129,10 @@ c2 = 12n
 
  
 # Versão 1
+  - descrição
+  podemos melhorar o primeiro for substituindo i < n por i < n - 1 . Isso reduz uma iteração do primeiro laço e evita verificações desnecessárias.<br>
+
+
   - código:
   ```c
   void selecao(int v[], int n) {
@@ -181,8 +206,7 @@ f(n) = 7n + 11n + 4.
 
   - algorítimo recursivo
 
-  ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante do vetor
-  (i + 1).<br>
+  ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante do vetor (i + 1).<br>
 
   ```c
   int indiceMenor(int v[], int i, int n) {
@@ -203,16 +227,24 @@ f(n) = 7n + 11n + 4.
   }
   // uso: selecaoRec(v, 0, n);
   ```
-  Relação de recorrência: T(n) = T(n − 1) + n, com T(1) = 1.<br>
+  T(n,0)=(n−1)+(n−2)+(n−3)+⋯+1+O(1)<br>
 
-  Desenrolando: T(n) = n + (n−1) + ... + 1 = n(n+1)/2, ou seja, T(n) = Θ(n ), a mesma ordem da
-  versão iterativa.<br>
+  T(n)=∑k=1n−1k=(n−1)⋅n2=n2−n2T(n)=∑k=1n−1​k=2(n−1)⋅n​=2n2−n​<br>
+  
+  Resultado<br>
+
+  T(n)=n2−n2T(n)=2n2−n​<br>
+
+  T(n)=Θ(n2)T(n)=Θ(n2)<br>
 
   Tempo de execução: 0.000005 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
   
 # Versão 2
+
+  - descrição
+  podemos melhorar o segundo for substituindo j = 0 por int j = i + 1. Pois o código estava percorrendo posições que não precisa verificar.<br>
 
   - código:
   ```c
@@ -285,16 +317,19 @@ O(n2).<br>
   xychart-beta
       title "Gráfico"
       x-axis [1,2,3,4,5,6,7,8]
-      y-axis "resultados" 0 --> 1408
+      y-axis "resultados" 0 --> 1472
       line "c₁·g(n)" [7,28,63,112,175,252,343,448]
       line "f(n)" [23,56,103,164,239,328,431,548]
       line "c₂·g(n)" [23, 92, 207, 368, 575, 828, 1127, 1472]
   ```
 
-  - algorítmo
+  - algoritmo
 
-  A ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante
-do vetor (i + 1).<br>
+  A ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante do vetor (i + 1).<br>
+
+   
+  T(n)=Θ(n2) <br>
+  T(n)=Θ(n2) <br>
 
 ```c
 int indiceMenor(int v[], int i, int n) {
@@ -318,9 +353,6 @@ selecaoRec(v, i + 1, n);
 // uso: selecaoRec(v, 0, n);
 ```
 
-Relação de recorrência: T(n) = T(n − 1) + n, com T(1) = 1.<br>
-Desenrolando: T(n) = n + (n−1) + ... + 1 = n(n+1)/2, ou seja, T(n) = Θ(n2), a mesma ordem da
-versão iterativa.<br>
 
 
   Tempo de execução: 0.000004 segundos <br>
@@ -328,6 +360,9 @@ versão iterativa.<br>
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 3
+  - descrição
+
+  Retirar a condição j > i do if , Como o segundo for já começa em i + 1, essa condição se torna desnecessária. Basta usar if (v[j] < v[menor]).<br>
 
   - código:
   
@@ -348,15 +383,99 @@ versão iterativa.<br>
   ```
 
   - constantes
+
+| Primitiva | Classif. |
+| :--- | :--- |
+| C1 i=0 | 1 |
+| C2 i<n | n+1 |
+| C3 i++ | n |
+| C4 menor=i | n |
+| C5 j=i | n |
+| C6 +1 | n |
+| C7 j<n | N²+n |
+| C8 j++ | n² |
+| C9 v[j] | n² |
+| C10 < | n² |
+| C11 v[menor] | n² |
+| C12 menor=j | n² |
+| C13 aux= | n |
+| C14 v[i] | n |
+| C15 v[i] | n |
+| C16 = | n |
+| C17 v[menor] | n |
+| C18 v[menor] | n |
+| C19 =aux | n |
+
+F(n):6n2+13n+2<br>
+
   - tabela
-  - gráfico
-  - algorítmo
+
+| n | c₁·g(n) (6n²) | f(n) (6n² + 13n + 2) | c₂·g(n) (21n²) |
+|---|---|---|---|
+| 1 | 6 | 21 | 21 |
+| 2 | 24 | 52 | 84 |
+| 3 | 54 | 95 | 189 |
+| 4 | 96 | 150 | 336 |
+| 5 | 150 | 217 | 525 |
+| 6 | 216 | 296 | 756 |
+| 7 | 294 | 387 | 1029 |
+| 8 | 384 | 490 | 1344 |
+
+
+
+- gráfico das tres curvas
+  ```mermaid
+  xychart-beta
+      title "Gráfico"
+      x-axis [1,2,3,4,5,6,7,8]
+      y-axis "resultados" 0 --> 1344
+      line "c₁·g(n)" [6,24,54,96,150,216,294,384]
+      line "f(n)" [21,52,95,150,217,196,387,490]
+      line "c₂·g(n)" [21,84,189,336,525,756,1029,1344]
+    ```
+
+  - algoritmo
+
+  ```c
+  #include <stdio.h>
+
+  int fibonacci(int n) {
+      // Caso base: F(0) = 0, F(1) = 1
+      if (n <= 1) {
+          return n;
+      }
+      // Passo recursivo: F(n) = F(n-1) + F(n-2)
+      return fibonacci(n - 1) + fibonacci(n - 2);
+  }
+
+  int main() {
+      int n = 10;
+      printf("Fibonacci de %d = %d\n", n, fibonacci(n));
+      return 0;
+  }
+  ```
+
+  Agrupando:
+
+    Termos n²: C7(n²) + C8 + C9 + C10 + C11 + C12 = 6n²<br>
+
+    Termos n: C2(n) + C3 + C4 + C5 + C6 + C7(n) + C13 + C14 + C15 + C16 + C17 + C18 + C19 = 13n<br>
+
+    Constantes: C1 + C2(1) = 2<br>
+
+    T(n) = 6n² + 13n + 2<br>
+
 
   Tempo de execução: 0.000003 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 4
+
+  - descrição
+
+  adicionamos if (menor != i) antes da troca. Benefício: evita trocas desnecessárias quando o menor elemento já está na posição correta, melhorando um pouco o desempenho do algoritmo.<br>
+
 
   - código:
   ```c
@@ -378,16 +497,87 @@ versão iterativa.<br>
   }
   }
   ```
+
   - constantes
+
+| Primitivas | Classif. |
+| :--- | :--- |
+| c1 `i = 0` | 1 |
+| c2 `n - 1` | n + 1 |
+| c3 `i < n - 1` | n + 1 |
+| c4 `i++` | n |
+| c5 `menor = i` | n |
+| c6 `i + 1` | n |
+| c7 `j =` | n |
+| c8 `j < n` | n² + n |
+| c9 `j++` | n² |
+| c10 `v[j]` | n² |
+| c11 `<` | n² |
+| c12 `v[menor]` | n² |
+| c13 `menor = j` | n² |
+| c14 `menor != i` | n |
+| c15 `aux =` | n |
+| c16 `v[i]` | n |
+| c17 `v[j]` | n |
+| c18 `=` | n |
+| c19 `v[menor]` | n |
+| c20 `v[menor]` | n |
+| c21 `=` | n |
+
+F(n) = 6n2 + 15n + 3 <br>
+
   - tabela
+
+| n | c₁·g(n) | f(n) | c₂·g(n) |
+|---|---|---|---|
+| 1 | 6 | 24 | 24 |
+| 2 | 24 | 57 | 96 |
+| 3 | 54 | 102 | 216 |
+| 4 | 96 | 159 | 384 |
+| 5 | 150 | 228 | 600 |
+| 6 | 216 | 309 | 864 |
+| 7 | 294 | 402 | 1176 |
+| 8 | 384 | 507 | 1536 |
+
+
   - gráfico
-  - algorítmo
+
+  ```mermaid
+  xychart-beta
+      title "Gráfico"
+      x-axis [1,2,3,4,5,6,7,8]
+      y-axis "resultados" 0 --> 1536
+      line "c₁·g(n)" [6,24,54,96,150,216,294,384]
+      line "f(n)" [24,57,102,159,228,309,402,507]
+      line "c₂·g(n)" [24,96,216,384,600,864,1176,1536]
+    ```
+
+  - algoritmo
+
+  ```c
+  int fib(int n) {
+    if (n <= 1) {                       // c1
+        return n;                       // c2
+    }
+    return fib(n - 1) + fib(n - 2);     // c3 + T(n-1) + T(n-2)
+  }
+  ```
+
+  T(0)=T(1)=c
+
+  T(n)=T(n−1)+T(n−2)+c,n≥2T(n)=T(n−1)+T(n−2)+c,n≥2
+
 
   Tempo de execução: 0.000003 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 5
+
+  - descrição
+
+  mantém o menor valor encontrado em uma variável local, evitando leituras repetidas de v[menor].a melhoria pode ser pequena, pois compiladores modernos já conseguem otimizar esse tipo de acesso.<br> 
+
 
   - código:
   ```c
@@ -412,15 +602,100 @@ versão iterativa.<br>
   }
   ```
   - constantes
+
+  | Primitivas | Classif. |
+| :--- | :--- |
+| c1 i = 0 | 1 |
+| c2 n - 1 | n + 1 |
+| c3 i < n - 1 | n + 1 |
+| c4 i++ | n |
+| c5 menor = i | n |
+| c6 valorMenor = | n |
+| c7 v[menor] | n |
+| c8 i + 1 | n |
+| c9 j = | n |
+| c10 j < n | n² + n |
+| c11 j++ | n² |
+| c12 v[j] | n² |
+| c13 < | n² |
+| c14 menor = j | n² |
+| c15 valorMenor = | n² |
+| c16 v[j] | n² |
+| c17 menor != i | n |
+| c18 aux = | n |
+| c19 v[i] | n |
+| c20 v[i] | n |
+| c21 = | n |
+| c22 v[menor] | n |
+| c23 v[menor] | n |
+| c24 = | n |
+
   - tabela
+
+F(n) = 7n2 + 17n + 3
+
+| n | c₁·g(n) | f(n) | c₂·g(n) |
+|---|---|---|---|
+| 1 | 7 | 27 | 27 |
+| 2 | 28 | 65 | 108 |
+| 3 | 63 | 117 | 243 |
+| 4 | 112 | 183 | 432 |
+| 5 | 175 | 263 | 675 |
+| 6 | 252 | 357 | 972 |
+| 7 | 343 | 465 | 1323 |
+| 8 | 448 | 587 | 1728 |
+
+
   - gráfico
-  - algorítmo
+
+   ```mermaid
+  xychart-beta
+      title "Gráfico"
+      x-axis [1,2,3,4,5,6,7,8]
+      y-axis "resultados" 0 --> 1728
+      line "c₁·g(n)" [7,28,63,112,175,252,343,448]
+      line "f(n)" [27,65,117,183,263,357,465,587]
+      line "c₂·g(n)" [27,108,243,432,675,972,1323,1728]
+    ```
+
+  - algoritmo
+
+  ```c
+  void selectionSort(int v[], int n) {
+    int i, j, menor, valorMenor, aux;
+
+    for (i = 0; i < n - 1; i++) {        // c2, c3, c4
+        menor = i;                        // c5
+        valorMenor = v[menor];            // c6, c7
+        for (j = i + 1; j < n; j++) {     // c8, c9, c10, c11
+            if (v[j] < valorMenor) {      // c12, c13
+                menor = j;                // c14
+                valorMenor = v[j];        // c15, c16
+            }
+        }
+        if (menor != i) {                 // c17
+            aux = v[i];                   // c18, c19
+            v[i] = v[menor];              // c20, c21, c22
+            v[menor] = aux;               // c23, c24
+        }
+    }
+  }
+  ```
+
+
+  F(n)=6n2+n2+14n+2n+n+1+2=7n2+17n+3
+
+  F(n)=7n2+17n+3F(n)=7n2+17n+3
 
   Tempo de execução: 0.000003 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000  <br>
 
 # Versão 6
+  
+  - descrição
+
+  Armazenamos v[j] na variável atual, evitando consultar o vetor repetidamente na comparação. Utilizamos valorMenor diretamente na troca, evitando uma nova leitura de v[menor]. a alteração pode reduzir alguns acessos à memória <br>
 
   - código:
   ```c
@@ -447,9 +722,114 @@ versão iterativa.<br>
   }
   ```
   - constantes
+
+
+  | Primitiva | Classif. |
+| :--- | :--- |
+| C1 `i=` | 1 |
+| C2 `i<` | n+1 |
+| C3 `i++` | n |
+| C4 `menor=` | n |
+| C5 `valormenor=` | n |
+| C6 `v[i]` | n |
+| C7 `j=` | n |
+| C8 `+1` | n |
+| C9 `j<` | N²+n |
+| C10 `j++` | n² |
+| C11 `atual=` | n² |
+| C12 `v[j]` | n² |
+| C13 `atual<` | n² |
+| C14 `menor=` | n² |
+| C15 `valormenor=` | n² |
+| C16 `menor !=` | n |
+| C17 `aux=` | n |
+| C18 `v[i]` | n |
+| C19 `v[j]` | n |
+| C20 `=` | n |
+| C21 `V[menor]` | n |
+| C22 `=` | n |
+
+
+F(n):7n2+15n+2
+
   - tabela
+
+| n | c₁·g(n) | f(n) | c₂·g(n) |
+|---|---|---|---|
+| 1 | 24 | 7 | 24 |
+| 2 | 60 | 28 | 96 |
+| 3 | 110 | 63 | 216 |
+| 4 | 174 | 112 | 384 |
+| 5 | 252 | 175 | 600 |
+| 6 | 344 | 252 | 864 |
+| 7 | 450 | 343 | 1176 |
+| 8 | 570 | 448 | 1536 |
+
   - gráfico
-  - algorítmo
+```mermaid
+  xychart-beta
+      title "Gráfico"
+      x-axis [1,2,3,4,5,6,7,8]
+      y-axis "resultados" 0 --> 1536
+      line "c₁·g(n)" [24,60,110,174,252,344,450,570]
+      line "f(n)" [7,28,63,112,175,252,343,448]
+      line "c₂·g(n)" [24,96,216,384,600,864,1176,1536]
+    ```
+
+  - algoritmo
+
+  ```c
+  #include <stdio.h>
+
+    void selectionSort(int v[], int n) {
+        int i, j, menor, valormenor, atual, aux;
+
+        for (i = 0; i < n; i++) {              // C1 (i=) : 1
+                                                // C2 (i<) : n+1
+                                                // C3 (i++): n
+            menor = i;                          // C4 (menor=) : n
+            valormenor = v[i];                  // C5 (valormenor=) + C6 (v[i]) : n + n
+
+            for (j = i + 1; j < n; j++) {       // C7 (j=)   : n
+                                                // C8 (+1)   : n
+                                                // C9 (j<)   : n² + n
+                                                // C10 (j++) : n²
+                atual = v[j];                   // C11 (atual=) + C12 (v[j]) : n² + n²
+
+                if (atual < valormenor) {       // C13 (atual<) : n²
+                    menor = j;                  // C14 (menor=) : n²
+                    valormenor = atual;         // C15 (valormenor=) : n²
+                }
+            }
+
+            if (menor != i) {                   // C16 (menor !=) : n
+                aux = v[i];                     // C17 (aux=) + C18 (v[i]) : n + n
+                v[i] = v[menor];                // C19 (v[j]) + C20 (=) : n + n
+                v[menor] = aux;                 // C21 (V[menor]) + C22 (=) : n + n
+            }
+        }
+    }
+
+    int main(void) {
+        int v[] = {5, 3, 8, 1, 9, 2, 7, 4, 6, 0};
+        int n = sizeof(v) / sizeof(v[0]);
+
+        selectionSort(v, n);
+
+        printf("Vetor ordenado: ");
+        for (int k = 0; k < n; k++)
+            printf("%d ", v[k]);
+        printf("\n");
+
+        return 0;
+    }
+  ```
+
+  T(n)=(2n+2)+3n+(2n2+3n)+2n2+3n2+7n
+  T(n)=(2+2+3)n2+(2+3+3+7)n+2
+  T(n)=(2+2+3)n2+(2+3+3+7)n+2
+  T(n)=7n2+15n+2
+  T(n)=7n2+15n+2
 
   Tempo de execução: 0.000004 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
