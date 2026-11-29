@@ -843,7 +843,7 @@ F(n):7n2+15n+2
   xychart-beta
       title "Gráfico de tempo de execução"
       x-axis [v0,v1,v2,v3,v4,v5,v6]
-      y-axis "resultados" 0 --> 1536
+      y-axis "resultados" 0 --> 0.000010
       line "Tempo de Execução" [0.000006,0.000005,0.000004,0.000003,0.000003,0.000003,0.000004]
 ```
 
