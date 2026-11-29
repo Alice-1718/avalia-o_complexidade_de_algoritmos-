@@ -16,7 +16,7 @@ da disciplina (f(n), O, Ω e Θ), refatorá-lo pelo menos 6 vezes diminuindo a f
 provar que cada mudança melhorou de verdade (na conta e na complexidade) e mostrar na
 prática, medindo o tempo de execução, que a melhora aparece no computador
 
-# Algorítimo sorteado: Selection Sort
+# algoritmo sorteado: Selection Sort
 
 | entrada de pior caso | tamanhos sugeridos para o experimento | classe da v0 |
 | -------------------- | ------------------------------------- | ------------ |
@@ -204,7 +204,7 @@ f(n) = 7n + 11n + 4.
   ```
 
 
-  - algorítimo recursivo
+  - algoritmo recursivo
 
   ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante do vetor (i + 1).<br>
 
