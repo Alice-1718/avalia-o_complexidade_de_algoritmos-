@@ -106,9 +106,7 @@ c2 = 12n
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000
   saída (vetor ordenado): 1000 3000 5000 6000 7000 9000 10000 20000 
 
-
-# Escolha uma versão abaixo e faça as primitivas e a tabela como na versão 0 (acima) e mande pra mim em arquivo de texto que eu adiciono aqui
-  
+ 
 # Versão 1
   - código:
   ```c
@@ -232,6 +230,98 @@ f(n) = 7n + 11n + 4.
   }
   }
   ```
+  - constantes 
+
+  | Código | Trecho de Código | Frequência |
+| :--- | :--- | :--- |
+| c1 | `v[]` | 1 |
+| c2 | `int n` | 1 |
+| c3 | `= 0` | 1 |
+| c4 | `< n` | n + 1 |
+| c5 | `- 1` | n |
+| c6 | `i++` | n |
+| c7 | `= i` | n |
+| c8 | `j =` | n |
+| c9 | `+ 1` | n |
+| c10 | `< n` | n² + n |
+| c11 | `j++` | n² |
+| c12 | `>` | n² |
+| c13 | `&&` | n² |
+| c14 | `v[j]` | n² |
+| c15 | `< v[menor]` | n² |
+| c16 | `= j` | n² |
+| c17 | `= v[i]` | n |
+| c18 | `v[i]` | n |
+| c19 | `= v[menor]` | n |
+| c20 | `v[menor]` | n |
+| c21 | `= aux` | n |
+
+Somando tudo: f(n) = 7n2 + 12n + 4.<br>
+
+  - tabela
+
+| n  | c₁·g(n) = 7n²|   f(n) = 7n² +12n + 4  |c₂·g(n) = 23n²|
+| -- | ------ | ------- | ----  |
+| 1  | 7      | 22      | 23    |
+| 2  | 28     | 56      | 92    |
+| 3  | 63     | 103     | 207   |
+| 4  | 112    | 164     | 368   |
+| 5  | 175    | 239     | 575   |
+| 6  | 252    | 328     | 828   |
+| 7  | 343    | 431     | 1127  |
+| 8  | 448    | 548     | 1472  |
+
+
+Com c1 = 7, c2 = 23 e n0 = 1, vale c1·g(n) ≤ f(n) ≤ c2·g(n), logo f(n) = Θ(n2).<br>
+
+
+  - gráfico
+
+
+O termo dominante é 7n2, então f(n) cresce como n2. Para n ≥ 13, vale f(n) ≤ 8n2, logo f(n) =
+O(n2).<br>
+
+  ```mermaid
+  xychart-beta
+      title "Gráfico"
+      x-axis [1,2,3,4,5,6,7,8]
+      y-axis "resultados" 0 --> 1408
+      line "c₁·g(n)" [7,28,63,112,175,252,343,448]
+      line "f(n)" [23,56,103,164,239,328,431,548]
+      line "c₂·g(n)" [23, 92, 207, 368, 575, 828, 1127, 1472]
+  ```
+
+  - algorítmo
+
+  A ideia: achar o menor elemento de v[i..n-1], trocá-lo com v[i] e chamar a função para o restante
+do vetor (i + 1).<br>
+
+```c
+int indiceMenor(int v[], int i, int n) {
+int menor = i;
+for (int j = i + 1; j < n; j++)
+if (v[j] < v[menor])
+menor = j;
+return menor;
+}
+void selecaoRec(int v[], int i, int n) {
+if (i >= n - 1)
+// caso base
+return;
+int menor = indiceMenor(v, i, n);
+int aux = v[i];
+v[i] = v[menor];
+v[menor] = aux;
+selecaoRec(v, i + 1, n);
+// chamada recursiva
+}
+// uso: selecaoRec(v, 0, n);
+```
+
+Relação de recorrência: T(n) = T(n − 1) + n, com T(1) = 1.<br>
+Desenrolando: T(n) = n + (n−1) + ... + 1 = n(n+1)/2, ou seja, T(n) = Θ(n2), a mesma ordem da
+versão iterativa.<br>
+
 
   Tempo de execução: 0.000004 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
@@ -256,6 +346,11 @@ f(n) = 7n + 11n + 4.
   }
   }
   ```
+
+  - constantes
+  - tabela
+  - gráfico
+  - algorítmo
 
   Tempo de execução: 0.000003 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
@@ -283,6 +378,10 @@ f(n) = 7n + 11n + 4.
   }
   }
   ```
+  - constantes
+  - tabela
+  - gráfico
+  - algorítmo
 
   Tempo de execução: 0.000003 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
@@ -312,6 +411,10 @@ f(n) = 7n + 11n + 4.
   }
   }
   ```
+  - constantes
+  - tabela
+  - gráfico
+  - algorítmo
 
   Tempo de execução: 0.000003 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
@@ -343,6 +446,10 @@ f(n) = 7n + 11n + 4.
   }
   }
   ```
+  - constantes
+  - tabela
+  - gráfico
+  - algorítmo
 
   Tempo de execução: 0.000004 segundos <br>
   entrada : 20000, 9000, 5000, 1000, 3000, 10000, 7000, 6000 <br>
