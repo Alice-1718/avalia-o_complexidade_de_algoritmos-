@@ -943,23 +943,3 @@ Ganho sobre a v0 em n = 20.000 com `-O0`:
 
 **Limitações.** Máquina virtual compartilhada (1 vCPU): há ruído em pontos isolados (por exemplo, a coluna de 4.000 e a de 15.000 elementos em algumas entradas). Usamos mediana de 15 repetições (5 no `-O0`) com as repetições intercaladas entre as versões. Os números devem ser medidos de novo na máquina de apresentação.
 
-# Como reproduzir
-
-Os códigos estão na pasta `src/`:
-
-| arquivo | conteúdo |
-| :--- | :--- |
-| `versoes.h` | as 7 versões (v0 a v6) |
-| `contadores.h` | as 7 versões instrumentadas com o contador de primitivas |
-| `teste.c` | teste de equivalência (cada versão contra a v0) |
-| `experimento.c` | medição de tempo e contador |
-
-```bash
-cd src
-gcc -O2 -o teste teste.c && ./teste                          # Etapa 3
-gcc -O2 -DREPS=15 -o experimento experimento.c               # Etapa 4 (padrão: REPS=5)
-./experimento contar > contadores.csv                        # contador x f(n)
-./experimento tempo  > tempos_O2.csv                         # tempos em ns (mediana)
-gcc -O0 -o experimento_O0 experimento.c && ./experimento_O0 tempo > tempos_O0.csv
-```
-
